@@ -7,6 +7,10 @@ app.get("/", (req, res) => {
   res.json({ message: "Hello, World!" });
 });
 
+app.get("/health", (req, res) => {
+  res.json({ status: "ok", uptime: process.uptime() });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
